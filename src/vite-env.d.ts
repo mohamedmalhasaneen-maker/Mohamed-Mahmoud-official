@@ -30,3 +30,9 @@ declare module '*.svg' {
   const src: string;
   export default src;
 }
+
+interface Window {
+  dataLayer?: unknown[];
+  gtag?: (...args: unknown[]) => void;
+  __ga4Configured?: boolean;
+}

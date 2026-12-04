@@ -51,6 +51,14 @@ export default function App() {
       if (metaDesc) metaDesc.setAttribute('content', nextDesc);
       if (ogTitle) ogTitle.setAttribute('content', nextTitle);
       if (ogDesc) ogDesc.setAttribute('content', nextDesc);
+
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'select_content', {
+          content_type: 'project',
+          content_id: selectedProject.id,
+          item_id: selectedProject.id,
+        });
+      }
     } else {
       document.title = DEFAULT_PAGE_TITLE;
       if (metaDesc) metaDesc.setAttribute('content', DEFAULT_PAGE_DESCRIPTION);
