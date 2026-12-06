@@ -21,10 +21,9 @@ import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { PWAStatusBanner } from './components/PWAStatusBanner';
 
-const DEFAULT_PAGE_TITLE =
-  'Mohamed Mahmoud Studio | محمد محمود استوديو - تطوير التطبيقات والمواقع';
+const DEFAULT_PAGE_TITLE = 'Mohamed Mahmoud Studio | محمد محمود استوديو';
 const DEFAULT_PAGE_DESCRIPTION =
-  'Mohamed Mahmoud Studio | محمد محمود استوديو — الموقع الرسمي لأعمال ومشاريع المطور محمد محمود: تطبيقات ومواقع ويب ومنصات تعليمية وحلول برمجية حديثة.';
+  'الموقع الرسمي للمطور محمد محمود (Mohamed Mahmoud Studio): معرض تطبيقات الويب والمنصات التعليمية 3D ومواقع الشركات والمتاجر والأدوات البرمجية الذكية.';
 
 // Progressive lazy loading for 3D Three.js stage and interactive modal
 const CinematicScene3D = lazy(() =>
@@ -118,7 +117,7 @@ export default function App() {
             initial={false}
             animate={
               introVisible
-                ? { opacity: 0.25, scale: 0.975 }
+                ? { opacity: 1, scale: 0.985 }
                 : { opacity: 1, scale: 1 }
             }
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}

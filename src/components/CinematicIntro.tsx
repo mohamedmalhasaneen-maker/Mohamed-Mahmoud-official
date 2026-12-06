@@ -150,8 +150,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = React.memo(
         {visible && (
           <m.div
             id="cinematic-intro-overlay"
-            role="dialog"
-            aria-modal="true"
+            role="presentation"
             aria-label="المقدمة السينمائية لاستوديو محمد محمود"
             initial={{ opacity: 1 }}
             animate={
@@ -216,7 +215,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = React.memo(
               </m.div>
 
               {/* Studio Wordmark: MOHAMED MAHMOUD STUDIO */}
-              <h1
+              <div
                 dir="ltr"
                 className="font-latin font-extrabold tracking-[0.1em] xs:tracking-[0.14em] sm:tracking-[0.22em] text-lg xs:text-xl sm:text-4xl md:text-5xl text-white uppercase leading-tight drop-shadow-[0_14px_34px_rgba(37,99,235,0.55)] max-w-full px-2"
               >
@@ -224,7 +223,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = React.memo(
                 <span className="block mt-1.5 sm:mt-2 text-xl xs:text-2xl sm:text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400">
                   {LINE_TWO}
                 </span>
-              </h1>
+              </div>
 
               {/* Subtitle */}
               <div className="mt-4 sm:mt-6 flex items-center justify-center gap-2.5 sm:gap-5 w-full max-w-xs sm:max-w-md">
