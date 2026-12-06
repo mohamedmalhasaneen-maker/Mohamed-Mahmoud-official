@@ -104,6 +104,7 @@ export default defineConfig(() => {
           navigateFallbackDenylist: [
             /^\/api\//,
             /\/sitemap\.xml(?:\?.*)?$/i,
+            /\/sitemap\.xsl(?:\?.*)?$/i,
             /\/robots\.txt(?:\?.*)?$/i,
             /\/manifest\.webmanifest(?:\?.*)?$/i,
             /\/projects-snapshot\.json(?:\?.*)?$/i,

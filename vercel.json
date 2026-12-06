@@ -29,6 +29,13 @@
       ]
     },
     {
+      "source": "/sitemap.xsl",
+      "headers": [
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
+      ]
+    },
+    {
       "source": "/robots.txt",
       "headers": [
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
@@ -44,7 +51,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|sitemap\\.xml$|robots\\.txt$|.+\\.[\\w]+$).*)",
+      "source": "/((?!api/|assets/|sitemap\\.xml$|sitemap\\.xsl$|robots\\.txt$|.+\\.[\\w]+$).*)",
       "destination": "/index.html"
     }
   ]
