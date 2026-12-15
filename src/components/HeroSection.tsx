@@ -157,13 +157,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(
                 </span>
               </h1>
 
-              {/* Role Subtitle */}
-              <p
-                id="developer-title"
-                className="mt-3.5 text-sm sm:text-lg font-extrabold text-blue-700 dark:text-cyan-300"
-              >
-                {profile.roleTitle} (المطور والمبرمج محمد محمود) · Mohamed Mahmoud Web Developer
-              </p>
+
 
               {/* Fixed-Height Typing Specialty Line */}
               <div
