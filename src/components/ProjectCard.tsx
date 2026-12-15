@@ -69,9 +69,17 @@ export const ProjectCard: React.FC<ProjectCardProps> = React.memo(
                   {project.category.replace('•', '·')}
                 </div>
 
-                {/* Full Project Title */}
+                {/* Full Project Title (Crawlable Direct Link) */}
                 <h3 className="text-base xs:text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white [@media(hover:hover)]:group-hover:text-blue-600 dark:[@media(hover:hover)]:group-hover:text-cyan-300 transition-colors leading-snug">
-                  {project.title}
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="hover:underline decoration-blue-400/50 dark:decoration-cyan-400/50 underline-offset-4"
+                  >
+                    {project.title}
+                  </a>
                 </h3>
 
                 {/* Full Project Description */}
@@ -98,10 +106,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = React.memo(
                       href={project.url}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`زيارة موقع ${project.title}`}
                       onClick={(e) => e.stopPropagation()}
                       className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 via-violet-600 to-cyan-500 hover:brightness-110 active:scale-95 text-white text-xs font-bold whitespace-nowrap shadow-[0_8px_20px_-6px_rgba(37,99,235,0.5)] transition-all"
                     >
-                      <span>فتح المشروع</span>
+                      <span>زيارة المشروع</span>
                       <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                     </a>
                   </MagneticWrapper>

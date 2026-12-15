@@ -12,6 +12,8 @@ import {
   Maximize2 as AppWindow,
   Store,
   Atom,
+  Landmark,
+  Building2,
   ExternalLink,
 } from 'lucide-react';
 import { Project, ProjectIconName } from '../types';
@@ -42,6 +44,10 @@ export const renderProjectIcon = (icon: ProjectIconName, className = 'w-6 h-6') 
       return <Store className={className} />;
     case 'atom':
       return <Atom className={className} />;
+    case 'landmark':
+      return <Landmark className={className} />;
+    case 'building-2':
+      return <Building2 className={className} />;
     default:
       return <ExternalLink className={className} />;
   }
@@ -206,6 +212,49 @@ export const ProjectArtwork: React.FC<ProjectArtworkProps> = React.memo(
                   <rect x={x + 8} y="112" width="52" height="10" rx="5" fill="rgba(249,115,22,0.7)" />
                 </g>
               ))}
+            </svg>
+          );
+
+        case 'kemet-360':
+          return (
+            <svg className="w-full h-full" viewBox="0 0 360 160" fill="none" aria-hidden="true">
+              <ellipse
+                cx="180"
+                cy="112"
+                rx="108"
+                ry="24"
+                stroke="rgba(251,191,36,0.42)"
+                strokeWidth="1.6"
+                strokeDasharray="5 4"
+              />
+              <polygon
+                points="180,26 112,118 248,118"
+                fill="rgba(245,158,11,0.18)"
+                stroke="rgba(251,191,36,0.78)"
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+              <line x1="180" y1="26" x2="196" y2="118" stroke="rgba(255,255,255,0.28)" strokeWidth="1.4" />
+              <polygon
+                points="116,58 76,118 156,118"
+                fill="rgba(99,102,241,0.16)"
+                stroke="rgba(165,180,252,0.46)"
+                strokeWidth="1.5"
+                strokeLinejoin="round"
+              />
+              <circle cx="268" cy="48" r="10" fill="rgba(251,191,36,0.28)" stroke="rgba(251,191,36,0.7)" strokeWidth="1.5" />
+            </svg>
+          );
+
+        case 'golden-home-upvc':
+          return (
+            <svg className="w-full h-full" viewBox="0 0 360 160" fill="none" aria-hidden="true">
+              <rect x="74" y="24" width="212" height="112" rx="12" fill="rgba(255,255,255,0.05)" stroke="rgba(251,191,36,0.5)" strokeWidth="2" />
+              <rect x="86" y="34" width="88" height="92" rx="6" fill="rgba(14,165,233,0.14)" stroke="rgba(56,189,248,0.45)" strokeWidth="1.6" />
+              <rect x="186" y="34" width="88" height="92" rx="6" fill="rgba(245,158,11,0.14)" stroke="rgba(251,191,36,0.45)" strokeWidth="1.6" />
+              <line x1="130" y1="34" x2="130" y2="126" stroke="rgba(255,255,255,0.25)" strokeWidth="1.4" />
+              <line x1="186" y1="80" x2="274" y2="80" stroke="rgba(255,255,255,0.25)" strokeWidth="1.4" />
+              <rect x="169" y="70" width="4" height="20" rx="2" fill="rgba(251,191,36,0.85)" />
             </svg>
           );
 

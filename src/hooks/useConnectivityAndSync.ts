@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { ProfileInfo, Project } from '../types';
+import { PROJECTS_SNAPSHOT_VERSION, PROJECTS_UPDATED_AT } from '../data/projects';
 
 export type ConnectivityIndicatorState = 'hidden' | 'offline' | 'syncing' | 'online';
 
@@ -11,11 +12,26 @@ interface SnapshotPayload {
   projects?: Project[];
 }
 
-const SNAPSHOT_STORAGE_KEY = 'mm-studio-offline-snapshot-v1';
+const LEGACY_SNAPSHOT_STORAGE_KEY = 'mm-studio-offline-snapshot-v1';
+const SNAPSHOT_STORAGE_KEY = 'mm-studio-offline-snapshot-v2';
+
+function isSnapshotFresh(payload: SnapshotPayload | null, minLength: number): payload is SnapshotPayload {
+  if (!payload || !Array.isArray(payload.projects) || payload.projects.length < minLength) {
+    return false;
+  }
+  if (payload.version === PROJECTS_SNAPSHOT_VERSION) {
+    return true;
+  }
+  if (payload.updatedAt && payload.updatedAt >= PROJECTS_UPDATED_AT) {
+    return true;
+  }
+  return false;
+}
 
 function readLocalSnapshot(): SnapshotPayload | null {
   if (typeof window === 'undefined') return null;
   try {
+    window.localStorage.removeItem(LEGACY_SNAPSHOT_STORAGE_KEY);
     const raw = window.localStorage.getItem(SNAPSHOT_STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as SnapshotPayload;
@@ -49,10 +65,12 @@ export function useConnectivityAndSync(
   );
   const [snapshot, setSnapshot] = useState<SnapshotPayload>(() => {
     const cached = readLocalSnapshot();
-    if (cached && cached.projects && cached.projects.length >= initialProjects.length) {
+    if (isSnapshotFresh(cached, initialProjects.length)) {
       return cached;
     }
     const seed: SnapshotPayload = {
+      version: PROJECTS_SNAPSHOT_VERSION,
+      updatedAt: PROJECTS_UPDATED_AT,
       profile: initialProfile,
       projects: initialProjects,
     };
@@ -110,12 +128,13 @@ export function useConnectivityAndSync(
 
         const response = await fetch('/projects-snapshot.json', {
           method: 'GET',
+          cache: 'no-store',
           headers: { Accept: 'application/json' },
         });
 
         if (response.ok) {
           const data = (await response.json()) as SnapshotPayload;
-          if (data && Array.isArray(data.projects) && data.projects.length > 0) {
+          if (isSnapshotFresh(data, initialProjects.length)) {
             writeLocalSnapshot(data);
             setSnapshot(data);
           }
@@ -214,7 +233,7 @@ export function useConnectivityAndSync(
     applyUpdate,
     profile: snapshot.profile || initialProfile,
     projects:
-      snapshot.projects && snapshot.projects.length >= initialProjects.length
+      isSnapshotFresh(snapshot, initialProjects.length) && snapshot.projects
         ? snapshot.projects
         : initialProjects,
   };

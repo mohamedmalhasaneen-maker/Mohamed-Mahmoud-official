@@ -6,6 +6,9 @@ import {
   ProjectFilterGroup,
 } from '../types';
 
+export const PROJECTS_SNAPSHOT_VERSION = '2026.12.15.2';
+export const PROJECTS_UPDATED_AT = '2026-12-15T15:10:00.000Z';
+
 export const PROFILE_DATA: ProfileInfo = {
   studioName: 'Mohamed Mahmoud Studio',
   developerName: 'Mohamed Mahmoud',
@@ -198,7 +201,7 @@ export const PROJECTS: Project[] = [
       'أداة أعمال لحساب المقايسات وإنشاء عروض الأسعار الفورية لعملاء شركة المكاوي هوم وفق المقاسات والمواصفات.',
     url: 'https://al-mekawy-home.vercel.app/',
     category: 'أداة مالية • حساب تكاليف',
-    filterGroup: 'commerce-tools',
+    filterGroup: 'corporate',
     techStack: ['React', 'TypeScript', 'Business Logic', 'Tailwind CSS'],
     highlights: [
       'حساب فوري ودقيق لتكاليف وعروض الأسعار وفق المقاسات والمواصفات',
@@ -293,6 +296,58 @@ export const PROJECTS: Project[] = [
       glow: 'rgba(249, 115, 22, 0.28)',
       accentHex: '#ea580c',
       secondaryHex: '#7c3aed',
+    },
+  },
+  {
+    id: 'kemet-360',
+    title: 'Kemet 360 | كيميت 360',
+    description:
+      'منصة تفاعلية لاستكشاف الحضارة المصرية القديمة وتاريخ مصر، بعناصر بصرية وتجارب تعليمية ثلاثية الأبعاد.',
+    url: 'https://kemet360.vercel.app/',
+    category: 'تاريخ وحضارة • تجربة تفاعلية 3D',
+    filterGroup: 'educational',
+    techStack: ['React', '3D Web Experience', 'TypeScript', 'Tailwind CSS'],
+    highlights: [
+      'استكشاف تفاعلي لمعالم وحقب الحضارة المصرية القديمة بأسلوب بصري مشوق',
+      'تجارب تعليمية ثلاثية الأبعاد تقرّب التاريخ المصري للطلاب والباحثين والزوار',
+      'واجهة حديثة متجاوبة تعمل بسلاسة على الهواتف والأجهزة اللوحية والكمبيوتر',
+    ],
+    icon: 'landmark',
+    color: {
+      badgeBg: 'bg-amber-500/10',
+      badgeBorder: 'border-amber-500/25',
+      badgeText: 'text-amber-400',
+      hoverBg: 'group-hover:bg-amber-600',
+      hoverText: 'group-hover:text-white',
+      glow: 'rgba(245, 158, 11, 0.28)',
+      accentHex: '#d97706',
+      secondaryHex: '#6366f1',
+    },
+  },
+  {
+    id: 'golden-home-upvc',
+    title: 'Golden Home UPVC | جولدن هوم',
+    description:
+      'منصة متخصصة في عرض خدمات ومنتجات وحلول قطاعات UPVC والنوافذ والأبواب.',
+    url: 'https://goldenhome-upvc.vercel.app/',
+    category: 'موقع تعريفي • قطاعات UPVC',
+    filterGroup: 'corporate',
+    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Responsive UI'],
+    highlights: [
+      'استعراض متكامل لقطاعات UPVC وحلول النوافذ والأبواب العازلة للصوت والحرارة',
+      'عرض منظم للمنتجات والخدمات يعكس الهوية الاحترافية لعلامة Golden Home',
+      'تجربة تصفح سريعة ومتوافقة مع جميع الشاشات مع سهولة تواصل العملاء',
+    ],
+    icon: 'building-2',
+    color: {
+      badgeBg: 'bg-yellow-500/10',
+      badgeBorder: 'border-yellow-500/25',
+      badgeText: 'text-yellow-400',
+      hoverBg: 'group-hover:bg-amber-600',
+      hoverText: 'group-hover:text-white',
+      glow: 'rgba(234, 179, 8, 0.28)',
+      accentHex: '#b45309',
+      secondaryHex: '#0ea5e9',
     },
   },
 ];

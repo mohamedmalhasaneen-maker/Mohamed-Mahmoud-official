@@ -14,7 +14,9 @@ export type ProjectIconName =
   | 'image'
   | 'app-window'
   | 'store'
-  | 'atom';
+  | 'atom'
+  | 'landmark'
+  | 'building-2';
 
 export interface Project {
   id: string;

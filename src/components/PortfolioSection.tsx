@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
 import { Project, ProjectFilterGroup } from '../types';
 import { PROJECT_FILTERS } from '../data/projects';
+import { scrollToElementById } from '../utils/scroll';
 import { ProjectCard } from './ProjectCard';
 
 interface PortfolioSectionProps {
@@ -113,6 +114,76 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = React.memo(
               ))}
             </AnimatePresence>
           </div>
+
+          {/* Clean Internal & Project Discovery Links Strip */}
+          <nav
+            aria-label="اكتشف مشاريعي وأقسام الموقع"
+            className="mt-10 sm:mt-14 p-5 sm:p-6 rounded-2xl bg-white/85 dark:bg-[#0b1328]/75 border border-slate-200/85 dark:border-white/10 backdrop-blur-md"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 mb-4 border-b border-slate-200/80 dark:border-white/10">
+              <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                اكتشف مشاريعي — روابط مباشرة للأقسام والأعمال
+              </h3>
+              <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-blue-600 dark:text-cyan-400">
+                <a
+                  href="#home"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToElementById('home');
+                  }}
+                  className="hover:underline"
+                >
+                  الرئيسية
+                </a>
+                <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">·</span>
+                <a
+                  href="#projects"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToElementById('projects');
+                  }}
+                  className="hover:underline"
+                >
+                  جميع المشاريع ({projects.length})
+                </a>
+                <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">·</span>
+                <a
+                  href="#contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToElementById('contact');
+                  }}
+                  className="hover:underline"
+                >
+                  تواصل معي
+                </a>
+                <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">·</span>
+                <a href="/standalone.html" className="hover:underline">
+                  صفحة الروابط السريعة
+                </a>
+              </div>
+            </div>
+
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2 text-xs sm:text-sm">
+              {projects.map((project) => (
+                <li key={`directory-${project.id}`} className="truncate">
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={project.description}
+                    className="inline-flex items-center gap-1.5 py-1 font-semibold text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-300 transition-colors"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="w-1.5 h-1.5 rounded-full bg-blue-500/70 dark:bg-cyan-400/70 shrink-0"
+                    />
+                    <span className="truncate">{project.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </section>
     );
