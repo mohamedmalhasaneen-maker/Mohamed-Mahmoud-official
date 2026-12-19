@@ -9,7 +9,6 @@ import { useTheme } from './hooks/useTheme';
 import { useConnectivityAndSync } from './hooks/useConnectivityAndSync';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AmbientBackground } from './components/AmbientBackground';
-import { CinematicIntro } from './components/CinematicIntro';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { KineticMarquee } from './components/KineticMarquee';
@@ -33,8 +32,6 @@ const ProjectModal = lazy(() => import('./components/ProjectModal'));
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
-  const [introVisible, setIntroVisible] = useState(true);
-  const [introKey, setIntroKey] = useState(0);
   const [activeFilter, setActiveFilter] = useState<ProjectFilterGroup>('all');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
@@ -81,23 +78,14 @@ export default function App() {
     setSelectedProject(null);
   }, []);
 
-  const handleCompleteIntro = useCallback(() => {
-    setIntroVisible(false);
-  }, []);
-
   const handleReplayIntro = useCallback(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    setIntroKey((prev) => prev + 1);
-    setIntroVisible(true);
   }, []);
 
   return (
     <ErrorBoundary>
       <LazyMotion features={domAnimation}>
         <div className="relative min-h-screen w-full bg-[#f4f7fc] text-slate-900 dark:bg-[#050a18] dark:text-slate-100 overflow-x-clip">
-          {/* Cinematic Opening Loading Screen with Skip Intro */}
-          <CinematicIntro key={introKey} visible={introVisible} onComplete={handleCompleteIntro} />
-
           {/* Instant Base Volumetric Layer + Progressive Lazy Three.js 3D Scene */}
           <AmbientBackground />
           <Suspense fallback={null}>
@@ -112,15 +100,10 @@ export default function App() {
             studioName={profile.studioName}
           />
 
-          {/* Main 3D Portfolio Experience with Portal Reveal */}
+          {/* Main 3D Portfolio Experience */}
           <m.main
-            initial={false}
-            animate={
-              introVisible
-                ? { opacity: 1, scale: 0.985 }
-                : { opacity: 1, scale: 1 }
-            }
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 1, scale: 1 }}
+            animate={{ opacity: 1, scale: 1 }}
             className="relative z-10 origin-top"
           >
             {/* 1. 3D Interactive Hero & Portrait */}
