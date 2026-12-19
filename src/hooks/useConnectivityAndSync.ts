@@ -92,6 +92,9 @@ export function useConnectivityAndSync(
     onRegisteredSW(_swUrl, registration) {
       registrationRef.current = registration;
       if (registration) {
+        if (navigator.onLine) {
+          registration.update().catch(() => {});
+        }
         // Periodically check for newly deployed versions (every 60 mins)
         window.setInterval(() => {
           if (navigator.onLine) {

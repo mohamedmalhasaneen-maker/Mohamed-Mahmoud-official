@@ -95,41 +95,54 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
+          cacheId: 'mm-studio-v2',
           globPatterns: ['**/*.{js,css,html,ico,png,jpg,jpeg,webp,svg,woff,woff2}'],
+          globIgnores: ['**/google*.html', '**/assets/aistudio/*.html'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           cleanupOutdatedCaches: true,
           skipWaiting: true,
           clientsClaim: true,
-          navigateFallback: '/index.html',
-          navigateFallbackDenylist: [
-            /^\/api\//,
-            /\/sitemap\.xml(?:\?.*)?$/i,
-            /\/sitemap\.xsl(?:\?.*)?$/i,
-            /\/robots\.txt(?:\?.*)?$/i,
-            /\/manifest\.webmanifest(?:\?.*)?$/i,
-            /\/projects-snapshot\.json(?:\?.*)?$/i,
-            /\/standalone\.html(?:\?.*)?$/i,
-            /\/google[^/]*\.html(?:\?.*)?$/i,
-          ],
+          navigateFallback: null,
           runtimeCaching: [
+            {
+              urlPattern: ({ request, url }) =>
+                request.mode === 'navigate' &&
+                url.origin === self.location.origin &&
+                !/^\/api\//i.test(url.pathname) &&
+                !/\/(?:sitemap\.xml|sitemap\.xsl|robots\.txt|manifest\.webmanifest|projects-snapshot\.json|standalone\.html|google[^/]*\.html)$/i.test(
+                  url.pathname
+                ),
+              handler: 'NetworkFirst',
+              options: {
+                cacheName: 'mm-studio-pages-v2',
+                networkTimeoutSeconds: 4,
+                expiration: {
+                  maxEntries: 5,
+                  maxAgeSeconds: 60 * 60 * 24 * 7,
+                },
+                cacheableResponse: {
+                  statuses: [200],
+                },
+              },
+            },
             {
               urlPattern: /\/projects-snapshot\.json(?:\?.*)?$/i,
               handler: 'NetworkFirst',
               options: {
-                cacheName: 'studio-data-cache',
+                cacheName: 'mm-studio-data-v2',
                 networkTimeoutSeconds: 3,
                 expiration: {
                   maxEntries: 5,
                   maxAgeSeconds: 60 * 60 * 24 * 30,
                 },
                 cacheableResponse: {
-                  statuses: [0, 200],
+                  statuses: [200],
                 },
               },
             },
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-              handler: 'CacheFirst',
+              handler: 'StaleWhileRevalidate',
               options: {
                 cacheName: 'google-fonts-cache',
                 expiration: {
@@ -156,34 +169,17 @@ export default defineConfig(() => {
               },
             },
             {
-              urlPattern: ({ request }) => request.destination === 'image',
-              handler: 'CacheFirst',
-              options: {
-                cacheName: 'studio-images-cache',
-                expiration: {
-                  maxEntries: 60,
-                  maxAgeSeconds: 60 * 60 * 24 * 30,
-                },
-                cacheableResponse: {
-                  statuses: [0, 200],
-                },
-              },
-            },
-            {
               urlPattern: ({ request, sameOrigin }) =>
-                sameOrigin &&
-                (request.destination === 'style' ||
-                  request.destination === 'script' ||
-                  request.destination === 'font'),
+                sameOrigin && request.destination === 'image',
               handler: 'CacheFirst',
               options: {
-                cacheName: 'studio-static-cache',
+                cacheName: 'mm-studio-images-v2',
                 expiration: {
                   maxEntries: 60,
                   maxAgeSeconds: 60 * 60 * 24 * 30,
                 },
                 cacheableResponse: {
-                  statuses: [0, 200],
+                  statuses: [200],
                 },
               },
             },
